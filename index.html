@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Growth Community | Master the tools that drive business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3f6fb;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --muted: #475569;
+            --line: #dbe2ea;
+            --brand: #4338ca;
+            --brand-dark: #312e81;
+            --accent: #06b6d4;
+            --accent-warm: #f97316;
+            --accent-soft: #e879f9;
+            --ok: #0f766e;
+            --radius: 16px;
+            --shadow: 0 14px 38px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+            line-height: 1.65;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 88px 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .section-lead {
+            color: var(--muted);
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 44px;
+            font-size: 1.1rem;
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.18), transparent 34%),
+                radial-gradient(circle at 85% 10%, rgba(67, 56, 202, 0.26), transparent 32%),
+                linear-gradient(145deg, #0b1224 0%, #1e1b4b 52%, #312e81 100%);
+            color: #eff6ff;
+            padding: 110px 0 96px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.02fr 0.98fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 4.7vw, 4rem);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 1.12rem;
+            margin-bottom: 16px;
+            max-width: 650px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .button-primary,
+        .button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--accent), #3b82f6);
+            color: #05202f;
+        }
+
+        .button-secondary {
+            color: #dbeafe;
+            border-color: rgba(219, 234, 254, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .button-primary:hover,
+        .button-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-side-card {
+            background: rgba(11, 18, 36, 0.7);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            border-radius: var(--radius);
+            padding: 22px;
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-side-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -24% -44% auto;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 121, 249, 0.25) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-side-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 14px;
+            color: #e0e7ff;
+        }
+
+        .tool-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tool-list span {
+            border-radius: 999px;
+            border: 1px solid rgba(191, 219, 254, 0.3);
+            padding: 6px 11px;
+            font-size: 0.84rem;
+            color: #c7d2fe;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .mini-proof {
+            border-top: 1px solid rgba(191, 219, 254, 0.2);
+            padding-top: 14px;
+        }
+
+        .mini-proof p {
+            margin: 0;
+            color: #bfdbfe;
+            font-size: 0.95rem;
+        }
+
+        .hero-mosaic {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 10px;
+        }
+
+        .mosaic-main,
+        .mosaic-side {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .mosaic-main img,
+        .mosaic-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .mosaic-side {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            border: none;
+            overflow: visible;
+        }
+
+        .mosaic-side div {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .metrics {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .metric-card strong {
+            display: block;
+            font-size: 1.6rem;
+            color: var(--brand-dark);
+            margin-bottom: 3px;
+        }
+
+        .metric-card span {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .testimonials {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .testimonial {
+            border: 1px solid var(--line);
+            background: #fcfdff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        }
+
+        .testimonial-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-head img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+        }
+
+        .testimonial-role {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .testimonial .quote {
+            color: #1e293b;
+            font-size: 0.97rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial .author {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .pain {
+            background:
+                radial-gradient(circle at 8% 20%, rgba(14, 165, 233, 0.16), transparent 32%),
+                radial-gradient(circle at 88% 82%, rgba(249, 115, 22, 0.13), transparent 34%),
+                #eef2ff;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 16px;
+        }
+
+        .pain-card,
+        .solution-card {
+            border-radius: var(--radius);
+            padding: 28px;
+            border: 1px solid transparent;
+        }
+
+        .pain-card {
+            background: #fff;
+            border-color: #fed7d7;
+        }
+
+        .solution-card {
+            background: linear-gradient(160deg, #1d4ed8, #312e81);
+            color: #e2e8f0;
+        }
+
+        .pain-card h3,
+        .solution-card h3 {
+            margin-bottom: 14px;
+            font-size: 1.36rem;
+        }
+
+        .clean-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .clean-list li {
+            position: relative;
+            padding-left: 24px;
+            color: #334155;
+        }
+
+        .clean-list li::before {
+            content: "•";
+            position: absolute;
+            left: 8px;
+            color: #b91c1c;
+            font-weight: 700;
+        }
+
+        .solution-card .clean-list li {
+            color: #e2e8f0;
+        }
+
+        .solution-card .clean-list li::before {
+            color: #67e8f9;
+        }
+
+        .summary {
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .summary-item {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 0;
+            background: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+        }
+
+        .summary-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .summary-content {
+            padding: 18px;
+        }
+
+        .summary-item h3 {
+            font-size: 1.12rem;
+            margin-bottom: 8px;
+            color: var(--brand-dark);
+        }
+
+        .summary-item p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .details {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+        }
+
+        .detail-block {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 26px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .detail-image {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            min-height: 220px;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .detail-block h3 {
+            font-size: 1.32rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-block p {
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .detail-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .detail-list li {
+            position: relative;
+            padding-left: 26px;
+            color: #334155;
+        }
+
+        .detail-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--ok);
+            font-weight: 800;
+        }
+
+        .cta {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.22), transparent 35%),
+                radial-gradient(circle at 18% 90%, rgba(249, 115, 22, 0.2), transparent 30%),
+                linear-gradient(145deg, #0b1224 0%, #1e1b4b 100%);
+            color: #e2e8f0;
+            text-align: center;
+        }
+
+        .pricing {
+            width: min(780px, 100%);
+            margin: 0 auto;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.45);
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: 0 18px 48px rgba(2, 6, 23, 0.35);
+        }
+
+        .pricing h2 {
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .price {
+            font-size: clamp(2.4rem, 6vw, 3.4rem);
+            font-weight: 800;
+            color: #67e8f9;
+            margin-bottom: 8px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+
+        .price-note {
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+
+        .benefits {
+            text-align: left;
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+            margin-bottom: 24px;
+        }
+
+        .benefits li {
+            position: relative;
+            padding-left: 24px;
+            color: #e2e8f0;
+        }
+
+        .benefits li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22d3ee;
+            font-weight: 700;
+        }
+
+        .urgency {
+            margin-top: 16px;
+            color: #c7d2fe;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            padding: 28px 0 40px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 960px) {
+            .hero-inner,
+            .pain-grid,
+            .summary-grid,
+            .testimonials-grid,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-block {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 88px;
+            }
+
+            section {
+                padding: 68px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container hero-inner">
+            <div>
+                <span class="eyebrow">GenAI implementation community</span>
+                <h1>Learn to apply GenAI in real projects without getting lost in endless tutorials</h1>
+                <p>A membership for creators, marketers, freelancers, and founders who want to master tools like Higgsfield, n8n, HeyGen, and other emerging platforms with business focus.</p>
+                <p>We take you from “I know it exists” to “I’m implementing it this week” with guided classes, practical use cases, and continuous feedback.</p>
+                <div class="hero-cta">
+                    <a href="#join" class="button-primary">Join the waitlist</a>
+                    <a href="#programa" class="button-secondary">View program</a>
+                </div>
+            </div>
+            <aside class="hero-side-card">
+                <h3>Tools we work with inside the community</h3>
+                <div class="tool-list">
+                    <span>Higgsfield</span>
+                    <span>n8n</span>
+                    <span>HeyGen</span>
+                    <span>ChatGPT</span>
+                    <span>Runway</span>
+                    <span>ElevenLabs</span>
+                </div>
+                <div class="mini-proof">
+                    <p>Practical focus: automation, content, customer acquisition, and AI-assisted productivity systems.</p>
+                </div>
+                <div class="hero-mosaic">
+                    <div class="mosaic-main">
+                        <img src="https://picsum.photos/seed/genaihero/780/620" alt="Digital workspace with screens and creative tools">
+                    </div>
+                    <div class="mosaic-side">
+                        <div>
+                            <img src="https://picsum.photos/seed/genaiworkflow/500/300" alt="Automation and dashboard visual">
+                        </div>
+                        <div>
+                            <img src="https://picsum.photos/seed/genaicreators/500/300" alt="Creative team collaborating on projects">
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="metrics">
+                <article class="metric-card">
+                    <strong>+180</strong>
+                    <span>Active members</span>
+                </article>
+                <article class="metric-card">
+                    <strong>4.9/5</strong>
+                    <span>Average rating</span>
+                </article>
+                <article class="metric-card">
+                    <strong>+70</strong>
+                    <span>Shared automations</span>
+                </article>
+            </div>
+
+            <h2>Results members are already achieving</h2>
+            <p class="section-lead">We don’t sell hype. We sell implementation: less wasted time, more deliverables, and greater ability to monetize with AI.</p>
+            <div class="testimonials-grid">
+                <article class="testimonial">
+                    <div class="testimonial-head">
+                        <img src="https://picsum.photos/seed/avatar1/90/90" alt="Photo of Andrea">
+                        <div>
+                            <p class="author">Andrea G.</p>
+                            <p class="testimonial-role">Content creator</p>
+                        </div>
+                    </div>
+                    <p class="quote">“I went from improvising with prompts to having a stable content production system. Most valuable part: ready-to-use templates.”</p>
+                </article>
+                <article class="testimonial">
+                    <div class="testimonial-head">
+                        <img src="https://picsum.photos/seed/avatar2/90/90" alt="Photo of Luis">
+                        <div>
+                            <p class="author">Luis M.</p>
+                            <p class="testimonial-role">Independent consultant</p>
+                        </div>
+                    </div>
+                    <p class="quote">“With n8n and the support sessions, I reduced operational tasks by over 12 hours per week. I regained focus to sell.”</p>
+                </article>
+                <article class="testimonial">
+                    <div class="testimonial-head">
+                        <img src="https://picsum.photos/seed/avatar3/90/90" alt="Photo of Sofia">
+                        <div>
+                            <p class="author">Sofía R.</p>
+                            <p class="testimonial-role">Freelancer</p>
+                        </div>
+                    </div>
+                    <p class="quote">“I joined to learn tools and ended up building an AI service offer for clients. The community accelerates everything.”</p>
+                </article>
+                <article class="testimonial">
+                    <div class="testimonial-head">
+                        <img src="https://picsum.photos/seed/avatar4/90/90" alt="Photo of Daniel">
+                        <div>
+                            <p class="author">Daniel P.</p>
+                            <p class="testimonial-role">Founder</p>
+                        </div>
+                    </div>
+                    <p class="quote">“I liked that it’s not theoretical: every class ends with a deliverable. You leave with something useful for your business, not loose notes.”</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="pain">
+        <div class="container">
+            <h2>If today you feel noise, blockage, or dispersion, you don’t lack talent: you lack a system</h2>
+            <p class="section-lead">The problem is not that resources don’t exist. The problem is not having a method to decide what to learn, how to implement it, and how to turn it into results.</p>
+
+            <div class="pain-grid">
+                <article class="pain-card">
+                    <h3>What is probably holding you back</h3>
+                    <ul class="clean-list">
+                        <li>You jump between tools without a clear strategy.</li>
+                        <li>You consume content but don’t turn it into working processes.</li>
+                        <li>You don’t know which stack to choose for your real business case.</li>
+                        <li>You lack feedback and references to execute with confidence.</li>
+                    </ul>
+                </article>
+                <article class="solution-card">
+                    <h3>What you get inside the community</h3>
+                    <ul class="clean-list">
+                        <li>An updated learning path focused on ROI and execution speed.</li>
+                        <li>Guided implementations for content, automation, and growth.</li>
+                        <li>Support and feedback to unlock technical and product decisions.</li>
+                        <li>An accountability environment to sustain weekly progress.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="summary" id="programa">
+        <div class="container">
+            <h2>Membership summary</h2>
+            <p class="section-lead">Everything is designed so you can apply immediately, even if you are not technical.</p>
+            <div class="summary-grid">
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/masterclassai/800/500" alt="Masterclass session on AI tools">
+                    <div class="summary-content">
+                        <h3>Monthly masterclass</h3>
+                        <p>Deep session on a specific tool or workflow with real business application.</p>
+                    </div>
+                </article>
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/assetslibrary/800/500" alt="Digital resource library for AI projects">
+                    <div class="summary-content">
+                        <h3>Asset library</h3>
+                        <p>Prompts, templates, frameworks, and automations to speed up implementation.</p>
+                    </div>
+                </article>
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/feedbacksession/800/500" alt="Collaborative project review with professional feedback">
+                    <div class="summary-content">
+                        <h3>Applied feedback</h3>
+                        <p>Review of your cases to improve decisions, speed, and execution quality.</p>
+                    </div>
+                </article>
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/liveqa/800/500" alt="Live questions and answers session">
+                    <div class="summary-content">
+                        <h3>Monthly live Q&A</h3>
+                        <p>Block for strategic questions and real blocker resolution for members.</p>
+                    </div>
+                </article>
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/privatecommunity/800/500" alt="Professional community connected in a digital space">
+                    <div class="summary-content">
+                        <h3>Private community</h3>
+                        <p>Space to exchange learnings, solve questions, and collaborate on projects.</p>
+                    </div>
+                </article>
+                <article class="summary-item">
+                    <img src="https://picsum.photos/seed/updatesai/800/500" alt="Frequent technology and software updates">
+                    <div class="summary-content">
+                        <h3>Continuous updates</h3>
+                        <p>We adapt the content when new tools or major changes are released.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="details">
+        <div class="container">
+            <h2>How the program is structured inside</h2>
+            <p class="section-lead">We reduce the gap between “understanding the tool” and “having it running in your operation.”</p>
+
+            <article class="detail-block">
+                <div>
+                    <h3>1) Masterclasses with an implementation focus</h3>
+                    <p>Each month we work on one main use case and its recommended stack so you don’t waste time testing everything at random.</p>
+                    <ul class="detail-list">
+                        <li>Decision map: when to use each tool and for which objective.</li>
+                        <li>Step-by-step class, from setup to final delivery.</li>
+                        <li>Suggested roadmap: HeyGen, n8n, Higgsfield, synthetic voice, and multimodal workflows.</li>
+                    </ul>
+                </div>
+                <div class="detail-image">
+                    <img src="https://picsum.photos/seed/detail1/700/500" alt="Advanced AI and digital strategy masterclass">
+                </div>
+            </article>
+
+            <article class="detail-block">
+                <div>
+                    <h3>2) Feedback + blocker-solving sessions</h3>
+                    <p>Learning accelerates when someone experienced corrects your direction before you lose weeks.</p>
+                    <ul class="detail-list">
+                        <li>Project reviews and concrete improvement suggestions.</li>
+                        <li>Live sessions for technical and implementation strategy questions.</li>
+                        <li>Collaborative support among members with different business profiles.</li>
+                    </ul>
+                </div>
+                <div class="detail-image">
+                    <img src="https://picsum.photos/seed/detail2/700/500" alt="Strategic feedback session among professionals">
+                </div>
+            </article>
+
+            <article class="detail-block">
+                <div>
+                    <h3>3) Resources ready to use in your business</h3>
+                    <p>You don’t start from zero. You join with a working foundation that lets you move forward from day one.</p>
+                    <ul class="detail-list">
+                        <li>Reusable n8n workflows for marketing, sales, and operations.</li>
+                        <li>Content templates and script structures for AI video.</li>
+                        <li>Quality checklist to publish, iterate, and scale results.</li>
+                    </ul>
+                </div>
+                <div class="detail-image">
+                    <img src="https://picsum.photos/seed/detail3/700/500" alt="Library of templates and workflows for AI">
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta" id="join">
+        <div class="container">
+            <div class="pricing">
+                <h2>Join the GenAI community</h2>
+                <p class="price">$49 <span>/ month</span></p>
+                <p class="price-note">No commitment. Cancel anytime.</p>
+                <ul class="benefits">
+                    <li>In-depth monthly masterclass</li>
+                    <li>Prompt and template library</li>
+                    <li>Reusable automation workflows</li>
+                    <li>Feedback on real projects</li>
+                    <li>Monthly Q&A focused on implementation</li>
+                    <li>Private community and networking</li>
+                    <li>Updates when tools change</li>
+                    <li>Actionable resources to apply during the week</li>
+                </ul>
+                <a href="#" class="button-primary">I want to join the waitlist</a>
+                <p class="urgency">Next opening has limited spots to keep support and feedback quality high.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 GenAI Growth Community. All rights reserved.</p>
+            <p>Contact: hello@genaigrowth.community</p>
+        </div>
+    </footer>
+</body>
+</html>
